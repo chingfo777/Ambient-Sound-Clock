@@ -1,0 +1,66 @@
+BIG CLOCK TV - AMAZON APPSTORE LISTING
+(Copy each part into the matching box in the Amazon Developer Console)
+
+=== Title ===
+Big Clock TV - Ambient Screen
+
+=== Category ===
+Lifestyle   (or: Utilities)
+
+=== Short description ===
+Turn your TV into a big, beautiful clock with relaxing ambient scenes and sounds: fireplace, Christmas night, ocean, rain and forest. Easy to read from across the room.
+
+=== Long description ===
+Big Clock TV turns your Fire TV into a large, easy-to-read clock with calm animated scenes and soothing sounds.
+
+Fire TV has no clock on the home screen. Big Clock TV fixes that with a clock you can read from the sofa, the bed or across a shop.
+
+FREE
+- Big full-screen clock with day and date
+- Corner clock style
+- Midnight theme: pure black, perfect for night and OLED TVs
+- Cozy Fireplace theme with crackling fire sound
+- 12-hour or 24-hour time
+- Sleep timer: 15, 30, 60 or 90 minutes
+- Works offline. No account, no ads, no internet needed.
+
+PREMIUM (one-time unlock, no subscription)
+- Christmas Night: falling snow, twinkling tree lights and a soft music box
+- Ocean Night, Rainy Window and Forest Fireflies themes
+- Analog clock and classic flip clock styles
+
+Made for the TV remote: press Left and Right to change theme, press Up to open the menu.
+
+Great for: bedside night clock, living room ambience, holiday parties, home offices, waiting rooms and shops, and anyone who wants the time big and clear on the TV.
+
+The screen stays on while the app is open. The clock moves a few pixels every minute to protect your TV screen.
+
+=== Product feature bullets ===
+Big, easy-to-read clock with day and date
+6 relaxing ambient themes with matching sounds
+Christmas Night theme with snow and tree lights
+Analog, flip, big and corner clock styles
+Sleep timer that fades out sound and screen
+Works offline: no account, no ads
+
+=== Keywords ===
+clock, big clock, tv clock, night clock, digital clock, flip clock, analog clock, ambient, fireplace, christmas, screensaver, sleep sounds, relaxing, rain sounds, ocean, white noise
+
+=== Content rating ===
+All ages. No violence, no user data collected, no ads, no internet.
+
+=== Privacy ===
+The app does not collect any personal data. (Amazon may ask for a privacy policy URL; you can make a simple page saying this.)
+
+=== IN-APP PURCHASE ITEM (create this in the console: In-App Items > Add Single IAP > Entitlement) ===
+SKU:          com.chingfo777.bigclock.premium      <- must be EXACTLY this
+Type:         Entitlement
+Title:        Big Clock Premium
+Description:  Unlocks all themes (Christmas, Ocean, Rain, Forest) and the analog and flip clock styles. One-time purchase.
+Price:        $1.99 (US) - Amazon converts it for other countries
+Icon:         use icon_512x512.png
+
+=== Images in this folder ===
+fire_tv_app_icon_1280x720.png   -> Fire TV App Icon
+icon_512x512.png                -> Large icon (512x512); also make a 114x114 copy if asked
+screenshot_1..7_1920x1080.jpg   -> Fire TV screenshots (upload at least 3)

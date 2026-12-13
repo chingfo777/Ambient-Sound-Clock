@@ -3,23 +3,39 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// The release key comes from GitHub secrets (see .github/workflows/build.yml)
+val keystoreFile: String? = System.getenv("KEYSTORE_FILE")
+
 android {
-    // Change "com.ambientclock.tv" to your own unique id before you publish
-    // (for example com.yourname.ambientclock). It can't be changed after release.
     namespace = "com.ambientclock.tv"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.ambientclock.tv"
+        // Your app's permanent id on the Amazon Appstore. It can't be changed after release.
+        applicationId = "com.chingfo777.ambientclock"
         minSdk = 22          // Fire OS 5 and newer
         targetSdk = 34
-        versionCode = 1      // raise by 1 for every update you upload
-        versionName = "1.0"
+        versionCode = 2      // raise by 1 for every update you upload to Amazon
+        versionName = "2.0"
+    }
+
+    signingConfigs {
+        create("release") {
+            if (keystoreFile != null) {
+                storeFile = file(keystoreFile)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = "ambient"
+                keyPassword = System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (keystoreFile != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
@@ -30,4 +46,9 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+}
+
+dependencies {
+    // Amazon Appstore SDK (In-App Purchasing)
+    implementation("com.amazon.device:amazon-appstore-sdk:3.0.9")
 }
