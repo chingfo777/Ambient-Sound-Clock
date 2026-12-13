@@ -8,13 +8,13 @@ val keystoreFile: String? = System.getenv("KEYSTORE_FILE")
 
 android {
     namespace = "com.ambientclock.tv"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         // Your app's permanent id on the Amazon Appstore. It can't be changed after release.
         applicationId = "com.chingfo777.ambientclock"
         minSdk = 22          // Fire OS 5 and newer
-        targetSdk = 34
+        targetSdk = 36      // Amazon requires 36 for Fire OS 16 devices
         versionCode = 2      // raise by 1 for every update you upload to Amazon
         versionName = "2.0"
     }

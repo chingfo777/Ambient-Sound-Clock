@@ -3,6 +3,7 @@ package com.ambientclock.tv
 import android.app.Activity
 import android.content.Context
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
@@ -11,6 +12,7 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.window.OnBackInvokedDispatcher
 import com.amazon.device.iap.PurchasingListener
 import com.amazon.device.iap.PurchasingService
 import com.amazon.device.iap.model.FulfillmentResult
@@ -74,8 +76,22 @@ class MainActivity : Activity() {
             // IAP not available (for example a sideloaded test build): the free version still works
         }
 
+        // Back button on Android 13+ / Fire OS 14 and 16 (new back system)
+        if (Build.VERSION.SDK_INT >= 33) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT
+            ) { handleBack() }
+        }
+
         web.loadUrl("file:///android_asset/index.html")
         web.requestFocus()
+    }
+
+    // Back: closes the unlock box or the menu first; if nothing is open, exits the app
+    private fun handleBack() {
+        web.evaluateJavascript("window.appBack ? appBack() : false") { result ->
+            if (result != "true") finish()
+        }
     }
 
     /* ---------- Amazon In-App Purchasing ---------- */
@@ -173,14 +189,10 @@ class MainActivity : Activity() {
         if (hasFocus) hideSystemBars()
     }
 
-    // Back: closes the unlock box or the menu first; if nothing is open, exits the app
+    // Back button on older Fire TVs (Fire OS 5, 6, 7, 8)
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (event.keyCode == KeyEvent.KEYCODE_BACK) {
-            if (event.action == KeyEvent.ACTION_UP) {
-                web.evaluateJavascript("window.appBack ? appBack() : false") { result ->
-                    if (result != "true") finish()
-                }
-            }
+        if (Build.VERSION.SDK_INT < 33 && event.keyCode == KeyEvent.KEYCODE_BACK) {
+            if (event.action == KeyEvent.ACTION_UP) handleBack()
             return true
         }
         return super.dispatchKeyEvent(event)
