@@ -15,8 +15,8 @@ android {
         applicationId = "com.chingfo777.ambientclock"
         minSdk = 22          // Fire OS 5 and newer
         targetSdk = 36      // Amazon requires 36 for Fire OS 16 devices
-        versionCode = 2      // raise by 1 for every update you upload to Amazon
-        versionName = "2.0"
+        versionCode = 3      // raise by 1 for every update you upload to Amazon
+        versionName = "3.0"
     }
 
     signingConfigs {
@@ -48,7 +48,3 @@ android {
     }
 }
 
-dependencies {
-    // Amazon Appstore SDK (In-App Purchasing)
-    implementation("com.amazon.device:amazon-appstore-sdk:3.0.9")
-}

@@ -408,7 +408,6 @@ addEventListener('keydown',e=>{const k=e.key,kc=e.keyCode,ok=k==='Enter'||kc===2
  if(sleeping){wake();e.preventDefault();return}
  const back=k==='Escape'||k==='Backspace'||k==='GoBack'||k==='BrowserBack'||kc===4,menuK=k==='ContextMenu'||kc===82;
  if(upOpen){if(back){notNow()}else if(k==='ArrowLeft'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowDown'){(document.activeElement===$('#uBuy')?$('#uNo'):$('#uBuy')).focus()}else return;e.preventDefault();return}
- if(k==='MediaPlayPause'||kc===179||kc===85){muted=!muted;applyVol();e.preventDefault();return}
  if(!menuOpen){if(k==='ArrowLeft')cycleFree(-1);else if(k==='ArrowRight')cycleFree(1);else if(k==='ArrowUp'||k==='ArrowDown'||ok||menuK)openMenu();else return;e.preventDefault();return}
  if(back||menuK){closeMenu();e.preventDefault();return}
  poke();const rs=rows(),a=document.activeElement;let r=rs.findIndex(x=>x.includes(a)),c=r<0?want:rs[r].indexOf(a);if(r<0)r=1;
