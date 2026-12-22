@@ -13,7 +13,9 @@ import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebView
@@ -36,6 +38,20 @@ class MainActivity : Activity() {
         // Keep the TV screen on while the app is open
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
+        // Back button on Android 13+ / Fire OS 14 and 16 (new back system)
+        if (Build.VERSION.SDK_INT >= 33) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT
+            ) { handleBack() }
+        }
+
+        buildWebView()
+        hideSystemBars()
+    }
+
+    /** Creates the page. Called again if the page's process ever stops, so the app never closes. */
+    private fun buildWebView() {
+        pageReady = false
         web = WebView(this)
         web.setBackgroundColor(Color.BLACK)
         web.settings.apply {
@@ -49,21 +65,21 @@ class MainActivity : Activity() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 pageReady = true
             }
+
+            // If the page's process stops (for example low memory), reload the page instead of crashing
+            override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+                if (view == null || view !== web) return true
+                (view.parent as? ViewGroup)?.removeView(view)
+                view.destroy()
+                if (!isFinishing) buildWebView()
+                return true
+            }
         }
         web.webChromeClient = WebChromeClient()
         web.isFocusable = true
         web.isFocusableInTouchMode = true
 
         setContentView(web)
-        hideSystemBars()
-
-        // Back button on Android 13+ / Fire OS 14 and 16 (new back system)
-        if (Build.VERSION.SDK_INT >= 33) {
-            onBackInvokedDispatcher.registerOnBackInvokedCallback(
-                OnBackInvokedDispatcher.PRIORITY_DEFAULT
-            ) { handleBack() }
-        }
-
         web.loadUrl("file:///android_asset/index.html")
         web.requestFocus()
     }

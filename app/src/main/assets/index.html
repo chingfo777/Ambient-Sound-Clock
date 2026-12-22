@@ -199,8 +199,8 @@ const scenes=[
  init(){this.ps=[];this.em=[]},
  frame(c,w,h,t,dt){const s=h/1080,cx=this.cx,base=this.base,ow=this.ow,fl=.78+.12*Math.sin(t*7.3)+.1*Math.sin(t*13.1+1);
   c.globalCompositeOperation='lighter';blit(c,SP.o,cx,base-h*.12,h*1.4,.3*fl);
-  for(let i=Math.round(dt*260);i--;)this.ps.push({x:cx+(R()+R()-1)*ow*.2,y:base,vy:-rr(110,230)*s,l:rr(.5,1),a:0,z:rr(42,88)*s,ph:R()*6});
-  if(R()<dt*7)this.em.push({x:cx+rr(-.15,.15)*ow,y:base-30*s,vx:rr(-30,30)*s,vy:-rr(70,160)*s,l:rr(2,3.5),a:0,z:rr(5,9)*s});
+  for(let i=Math.round(dt*260);i>0&&this.ps.length<500;i--)this.ps.push({x:cx+(R()+R()-1)*ow*.2,y:base,vy:-rr(110,230)*s,l:rr(.5,1),a:0,z:rr(42,88)*s,ph:R()*6});
+  if(R()<dt*7&&this.em.length<60)this.em.push({x:cx+rr(-.15,.15)*ow,y:base-30*s,vx:rr(-30,30)*s,vy:-rr(70,160)*s,l:rr(2,3.5),a:0,z:rr(5,9)*s});
   this.ps=this.ps.filter(p=>(p.a+=dt)<p.l);
   for(const p of this.ps){p.y+=p.vy*dt;p.x+=Math.sin(t*3+p.ph)*24*s*dt+(cx-p.x)*.7*dt;const k=p.a/p.l;blit(c,k<.3?SP.y:k<.65?SP.o:SP.r,p.x,p.y,p.z*(1-k*.55),(1-k)*.55)}
   this.em=this.em.filter(p=>(p.a+=dt)<p.l);
@@ -386,7 +386,7 @@ function wake(){sleeping=false;sleepEnd=0;sleepIdx=0;$('#bSleep').textContent='S
 function bake(){const g=bgC.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;scenes[idx].bake(g,W,H)}
 function resize(){DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=bgC.width=W*DPR|0;cv.height=bgC.height=H*DPR|0;bake();scenes[idx].init(W,H)}
 let last=performance.now();
-function draw(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+function draw(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
  ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.drawImage(bgC,0,0);
  ctx.setTransform(DPR,0,0,DPR,0,0);scenes[idx].frame(ctx,W,H,now/1000,dt);ctx.globalAlpha=1;requestAnimationFrame(draw)}
 

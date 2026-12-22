@@ -15,8 +15,8 @@ android {
         applicationId = "com.chingfo777.ambientclock"
         minSdk = 22          // Fire OS 5 and newer
         targetSdk = 36      // Amazon requires 36 for Fire OS 16 devices
-        versionCode = 3      // raise by 1 for every update you upload to Amazon
-        versionName = "3.0"
+        versionCode = 4      // raise by 1 for every update you upload to Amazon
+        versionName = "4.0"
     }
 
     signingConfigs {
